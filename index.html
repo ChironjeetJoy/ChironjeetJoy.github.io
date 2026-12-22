@@ -612,7 +612,7 @@ footer p {
 }
 
 
-/* Ding research-progress videos: responsive, two-column layout. */
+/* Ding research-progress videos: full-width players for readable simulation detail. */
 .research-progress-heading {
     margin: 24px 0 12px;
     font-size: 15px;
@@ -663,6 +663,14 @@ body.dark-mode .research-video-grid figcaption strong {
 
 body.dark-mode .research-video-grid figcaption p {
     color: #b9c2cd;
+}
+
+/* Desktop: display each simulation video at the full content width. */
+@media only screen and (min-width: 760.01px) {
+    .research-video-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
 }
 
 @media only screen and (max-width: 760px) {
