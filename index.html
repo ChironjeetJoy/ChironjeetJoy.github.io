@@ -611,6 +611,67 @@ footer p {
     }
 }
 
+
+/* Ding research-progress videos: responsive, two-column layout. */
+.research-progress-heading {
+    margin: 24px 0 12px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+}
+
+.research-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0 0 8px;
+}
+
+.research-video-grid figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.research-video-grid .project-video {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+.research-video-grid figcaption {
+    margin: 10px 0 0;
+    line-height: 1.5;
+}
+
+.research-video-grid figcaption strong {
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.research-video-grid figcaption p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+body.dark-mode .research-progress-heading,
+body.dark-mode .research-video-grid figcaption strong {
+    color: #ddd;
+}
+
+body.dark-mode .research-video-grid figcaption p {
+    color: #b9c2cd;
+}
+
+@media only screen and (max-width: 760px) {
+    .research-video-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}
+
 </style>
 
 <body>
@@ -729,23 +790,47 @@ footer p {
                 </div>
 
                 <div class="publication-section-div featured-project">
-                    <div class="publications-section-1 ding-video-wrap">
-                        <video class="project-video" controls playsinline preload="metadata">
-                            <source src="assets/ding_vid.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
                     <div class="publications-section-2 ding-text-wrap">
-                        <a style="color:#000000; font-weight:bold;">
-                            <papertitle>Adaptive Robotic Morphology: Ding</papertitle>
-                        </a>
+                        <papertitle>Ding: Adaptive Morphology and Autonomous Reconfiguration in Modular Robots</papertitle>
                         <em>(In progress)</em>
-                        <br>
 
                         <p style="text-align:justify;">
-                            I am developing Ding, a modular robot reconfiguration framework in MuJoCo, to investigate how robots can adapt their physical structure to different tasks and environments. The framework uses connector-labelled graphs to plan changes in body configuration while preserving connectivity. Its execution framework checks connector alignment, collisions, and actuator torque before allowing attachment or release.</p><p style="text-align:justify;">The central research question is whether learning when and how to reconfigure can improve payload delivery compared with the same robot operating with fixed connections. Building on the current planning and execution framework, I aim to connect physically feasible reconfiguration with terrain-aware morphology selection, including using temporary supports to overcome obstacles. The accompanying video shows the project’s current simulation progress.
+                            I am developing Ding, a physics-based modular robotic reconfiguration framework in MuJoCo, to investigate how robots can adapt their morphology to changing tasks and environments. The framework uses connector-labelled graphs to plan changes in body configuration while preserving connectivity. Its execution framework evaluates connector alignment, collisions, and actuator torque constraints before allowing attachment or release.
                         </p>
+
+                        <p style="text-align:justify;">
+                            The central research question is whether learning when and how to reconfigure can improve payload delivery compared with the same robot operating with fixed connections. Building on the current planning and execution framework, I aim to connect physically feasible reconfiguration with terrain-aware morphology selection, including using temporary supports to overcome obstacles.
+                        </p>
+
+                        <h3 class="research-progress-heading">Research Progress</h3>
+
+                        <div class="research-video-grid">
+                            <figure>
+                                <video class="project-video" controls muted playsinline preload="none"
+                                       aria-label="Evolution of the Reconfiguration Framework">
+                                    <source src="assets/ding_01_evolving_silent.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                    <a href="assets/ding_01_evolving_silent.mp4">Open video</a>
+                                </video>
+                                <figcaption>
+                                    <strong>Evolution of the Reconfiguration Framework</strong>
+                                    <p>Early-stage development and exploration of modular robotic reconfiguration.</p>
+                                </figcaption>
+                            </figure>
+
+                            <figure>
+                                <video class="project-video" controls muted playsinline preload="none"
+                                       aria-label="Current Simulation Progress">
+                                    <source src="assets/ding_02_progress_silent.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                    <a href="assets/ding_02_progress_silent.mp4">Open video</a>
+                                </video>
+                                <figcaption>
+                                    <strong>Current Simulation Progress</strong>
+                                    <p>Ongoing development of constraint-aware reconfiguration and morphology adaptation.</p>
+                                </figcaption>
+                            </figure>
+                        </div>
                     </div>
                 </div>
 
